@@ -135,5 +135,6 @@ And a gift to any society brave enough to deploy it.
   * `view_client_weekly_schedule_enriched`
   * `view_routing_candidates_gtfsrt`
 
+Email: pablo-chacon-ai@proton.me
 ---
 
