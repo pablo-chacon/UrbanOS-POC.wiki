@@ -113,12 +113,11 @@ That is enough to go from reactive to predictive.
 * **Alignment with public transport windows** for smooth multimodal trips.
 * **Higher satisfaction** and **lower wait time**, which narrows the gap with global ride-hailing competitors while staying local and privacy-respecting.
 
----
 
 ## FAQ
 
-**Does UrbanOS need user accounts or tokens**
-No. It needs only `client_id` and `session_id` that you already generate.
+**Does UrbanOS need our user accounts or tokens**
+No. It only needs `client_id` and `session_id` that you already generate.
 
 **Do we need new data processing agreements**
 No. UrbanOS runs inside your environment. You remain the controller and processor.
@@ -126,8 +125,9 @@ No. UrbanOS runs inside your environment. You remain the controller and processo
 **Can we control retention and frequency**
 Yes. Both are tunable to your policy.
 
-**Will we have to replace ex: our fleet management**
-No. UrbanOS is a symbiotic layer that feeds your existing dashboards with predictive signals.
+**Will we have to replace our existing systems**
+No. UrbanOS is a symbiotic layer that feeds your existing dashboards and platforms with predictive signals.
 
 ---
+
 
