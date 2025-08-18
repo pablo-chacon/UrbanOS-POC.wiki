@@ -1,140 +1,140 @@
+---
+
+# UrbanOS-PoC
+
+UrbanOS-PoC is a proof-of-concept implementation of the **Sovereign, Self-Healing AI Architecture**, designed for **urban mobility intelligence**. It collects real-time client data via MQTT, ingests static GTFS and GTFS-RT feeds, and automatically produces optimized routes, POIs, hotspots, and predictive schedules. All modules run as containerized microservices, and all outputs are exposed through database tables and read-only views available via the REST API.
+
+The PoC shows how an entire planning and routing stack can run fully automated without manual interaction, while respecting **privacy and sovereignty principles**.
 
 ---
 
-# 🧠 The Philosophy of Sovereign, Self-Healing AI
+## 🔎 How to read this
 
-UrbanOS-PoC is not just a proof of concept,
-It is the embodiment of a principle:
-
-> That no one should have to surrender their freedom to participate in society.
-
-In the modern world, mobility is access.
-Access to work, to education, to community, to possibility.
-
-But the systems that shape mobility today have drifted.
-They have become opaque, inefficient, centralized, and invasive.
-Optimized for institutions, not individuals.
-For control, not clarity.
-For monetization, not movement.
-
-UrbanOS-PoC is a response to this misalignment.
-It is not a product.
-It is a **structural correction**.
+UrbanOS-PoC works like a **kernel for cities**. Each module runs in isolation, processes its own scope, and writes results into the database. All intelligence is exposed through **tables and views**, and the REST API simply makes these views available for dashboards, BI tools, or planners. Nothing in UrbanOS-PoC requires custom integration or streaming feeds, the outputs are already structured as endpoints you can query at any time.
 
 ---
 
-## 🔓 Liberation Through Architecture
+## ✨ Features
 
-UrbanOS-PoC asserts that autonomy must exist at the level of **architecture**,
-Not as an opt-in feature or external policy,
-But as a built-in constraint — permanent and unalterable.
-
-This is why:
-
-* There is no human-in-the-loop
-* There is no prompt interface
-* There are no input APIs
-* There is no model tuning
-* There is no stored identity
-* There is no cloud dependency
-* There is no mutable runtime behavior
-
-UrbanOS-PoC is sealed, self-healing, and deterministic.
-It cannot be interfered with — only deployed.
-It cannot be persuaded — only observed.
-It offers no interface for control — only a **lens for insight**.
+* **GDPR-aligned design**: The system itself cannot identify end users, deployers are responsible for ensuring compliance in their integration.
+* **Full microservice stack**: MQTT broker, PostgreSQL + PostGIS, ingestion, processing, prediction, routing, and retention.
+* **GTFS + GTFS-RT support**: Unified schema for static and real-time feeds, enabling global deployability.
+* **Automated pipelines**: Every module consumes data and writes results to the database, no human-in-the-loop required.
+* **Unified API**: REST endpoints provide direct access to results and analytics via database views.
+* **Self-healing**: Geodata cleared after 26 hours, trajectories retained for 28 days, modules restart automatically on failure.
+* **Explainable outputs**: All results are stored in transparent tables and views, always available for dashboards or BI tools.
 
 ---
 
-## 🛑 Why This Matters
+## 📦 Quick start
 
-Urban planning today is often shaped by what planners believe —
-Not by what people actually do.
+1. Add API keys for your Static GTFS and GTFS-RT feeds to your `.env`.
+2. Build and start the stack:
 
-It is shaped by surveys that cannot be trusted.
-By models tuned for desired outcomes.
-By infrastructure built for **hope**, not necessity.
+```bash
+docker-compose up --build
+```
 
-And behind all of it are systems too complex to inspect.
-Too closed to question.
-Too dependent on vendors who profit from opacity.
-
-UrbanOS-PoC breaks this cycle.
-
-It shows the truth of movement,
-Without revealing the people who move.
-It helps cities adapt to **real behavior**,
-Not projections, assumptions, or centralized design.
+3. The system will wait for incoming client MQTT data while collecting static GTFS and GTFS-RT. Once client data arrives, ingestion and routing pipelines activate automatically.
 
 ---
 
-## 🧬 A New Standard
+## 🌐 API endpoints
 
-Sovereign, Self-Healing AI is not a company, not a brand, not a product line.
-It is a **policy** — for how infrastructure AI must behave if it is to serve freedom.
+All endpoints are read-only and map directly to database tables or views.
 
-To qualify, such a system must:
+### Tables
 
-* Operate on general-purpose hardware
-* Accept only anonymized, minimal input
-* Retain no raw data beyond required analysis windows
-* Expose only results, never allow reconfiguration
-* Be externally inspectable and auditable
-* Enforce immutable functional boundaries
-* Be compliant **by architecture**, not exception
+* `fetch_astar_routes`
+* `fetch_mapf_routes`
+* `fetch_trajectories`
+* `fetch_pois`
+* `fetch_predicted_pois_sequence`
+* `fetch_hotspots`
+* `fetch_user_patterns`
+* `fetch_stop_points`
+* `fetch_lines`
 
-UrbanOS-PoC is the **first open implementation** to model this policy in practice.
-And it does so **without compromise**.
+### Existing Views
 
----
+* `fetch_view_routing_candidates_gtfsrt`
+* `fetch_view_static_gtfs_unified`
+* `fetch_view_active_clients_geodata`
+* `fetch_view_current_session_id_from_geodata`
+* `fetch_view_astar_eta`
+* `fetch_view_top_daily_poi`
+* `fetch_view_combined_pois`
+* `fetch_view_hotspots_heatmap`
+* `fetch_view_latest_client_trajectories`
+* `fetch_view_departure_candidates`
+* `fetch_view_predicted_routes_schedule`
+* `fetch_view_hotspot_overlay`
+* `fetch_view_daily_routing_summary`
+* `fetch_view_mapf_active_routes`
+* `fetch_view_routes_history`
+* `fetch_view_routes_unified_latest`
+* `fetch_view_routes_live`
+* `fetch_view_routes_unified`
+* `fetch_view_eta_active_points`
+* `fetch_view_pois_nearest_stop`
+* `fetch_view_pois_stops_within_300m`
+* `fetch_view_latest_client_routes`
+* `fetch_view_latest_routes_and_trajectories`
+* `fetch_view_routes_astar_mapf_unified`
+* `fetch_view_routes_astar_mapf_latest`
+* `fetch_view_eta_accuracy_seconds`
+* `fetch_view_boarding_window_hit_rate`
+* `fetch_view_geodata_latest_point`
+* `fetch_view_stop_usage_7d`
+* `fetch_view_predicted_poi_nearest_stop`
+* `fetch_view_client_weekly_schedule_enriched`
+* `fetch_view_next_feasible_departure_per_client`
 
-## 🌱 Impact Without Aggression
-
-UrbanOS-PoC does not seek to disrupt, displace, or destroy.
-It does not compete with centralized systems.
-It simply **renders them unnecessary**.
-
-> It makes them irrelevant, **symbiotically** — by allowing freedom to outgrow control.
-
-It creates a space where **truth emerges naturally**,
-Where **behavior guides planning**,
-Where infrastructure evolves in tandem with need,
-Where privacy is preserved, and yet intelligence is not lost.
-
-UrbanOS-PoC is a peace offering to the future.
-A blueprint for cities that want to align with reality,
-Rather than **coerce** it.
-
----
-
-## ⚖️ UrbanOS-PoC Is Not Neutral
-
-It takes a side:
-
-* With individuals, not institutions
-* With observation, not speculation
-* With constraint, not loophole
-* With transparency, not trust
-* With systems that can live without us —
-  rather than ones that always call home
-
-UrbanOS-PoC is not just a tool.
-It is a **structure of freedom**.
-A quiet rebellion encoded in logic.
-And a gift to any society brave enough to deploy it.
+Together these endpoints represent the full intelligence surface of UrbanOS-PoC, covering ingestion, prediction, routing, and performance KPIs.
 
 ---
 
-### 🛠️ Technical Limitations in Current PoC
+## 🛠️ Technical Limitations in Current PoC
 
-* The `geo_fencing` module is **not included** in UrbanOS-PoC.
-* The system is **not GDPR-aligned by default** — compliance is the deployer’s responsibility.
-* The `producer` module **does not yet output the optimized route** to the client.
-* The following views are **defined but not yet populated**:
+* The geo\_fencing module is not included in UrbanOS-PoC.
+* The system is not GDPR-aligned by default, compliance is the deployer’s responsibility.
+* The producer module is optional, since optimized routes and analytics are already available through the API views.
+* Some views may return empty results until client data or GTFS data is present.
 
-  * `view_client_weekly_schedule_enriched`
-  * `view_routing_candidates_gtfsrt`
+---
 
-Email: pablo-chacon-ai@proton.me
+## 📊 Schema and Views
+
+The database schema includes:
+
+* Core ingestion: `mqtt_sessions`, `geodata`, `trajectories`.
+* Intelligence: `pois`, `user_patterns`, `hotspots`, `predicted_pois_sequence`.
+* Routing: `astar_routes`, `mapf_routes`, `optimized_routes`, `reroutes`.
+* Feeds: `gtfs_*` and GTFS-RT tables (`vehicle_positions`, `trip_updates`, `service_alerts`, `vehicle_arrivals`).
+* Views for API exposure: covering live routes, historical routes, POIs, hotspots, predictions, GTFS integration, and KPIs.
+
+---
+
+## 🐳 Services
+
+From `docker-compose.yml`, the stack runs:
+
+* **Core**: `postgres`, `mqtt-broker`, `subscriber`, `process-geodata`
+* **Intelligence**: `patterns`, `pois`, `future-pois`, `hotspots`, `models`
+* **Routing**: `astar`, `mapf`, `routing`, `routing-planner`
+* **Feeds**: `static-gtfs`, `rtd`
+* **Housekeeping**: `retention`
+* **API**: `uos-api`
+
+The `producer` service exists but is not required when using the REST API.
+
+---
+
+## 📈 Next Steps
+
+* Populate weekly schedule and GTFS-RT candidate views.
+* Integrate geo\_fencing.
+* Expand API endpoints for planners and BI dashboards.
+
 ---
 
