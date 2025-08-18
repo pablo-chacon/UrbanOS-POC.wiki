@@ -1,120 +1,125 @@
+---
+
 # UrbanOS-PoC Whitepaper
 
----
+## Introduction
 
-## Abstract
+UrbanOS is the first city kernel, an open source and production ready intelligence layer that transforms raw movement data into predictive insights. It is architected to be symbiotic, meaning it does not replace existing systems but works alongside them to add value.
 
-UrbanOS-PoC is a **Proof of Concept** of the Sovereign, Self-Healing AI Architecture. It demonstrates how cities can achieve privacy-respecting, real-time transit optimization without centralized control, vendor lock-in, or surveillance. UrbanOS-PoC enables modular, containerized AI for urban flow using MQTT, PostgreSQL/PostGIS, and GTFS-compatible data.
+Cities and mobility providers face the same challenge everywhere, data exists in large volumes but it is fragmented, reactive, and often underused. Operators struggle with demand peaks, passengers experience unnecessary waiting times, and global ride-hailing platforms gain advantage through faster data-driven reactions. But even these platforms remain reactive rather than predictive.
 
----
+UrbanOS solves this by providing a sovereign and GDPR safe kernel that runs entirely inside the deployer’s environment. Authentication and certificates stay exactly as they are today, and no new data agreements are required. The system ingests only pseudonymous metadata, processes it through modular microservices, and produces intelligence such as hotspots, points of interest, daily and weekly movement forecasts, and routing candidates.
 
-## 1. Introduction
-
-Urban mobility systems today suffer from inefficiency, over-engineering, and planning based on assumptions instead of behavior. UrbanOS-PoC shows what becomes possible when city optimization is built on behavioral signals and constrained, stateless AI that never requires manual input.
-
-This release is not GDPR-aligned by default — the responsibility for data protection lies entirely with the deployer. UrbanOS-PoC collects no identifying information by design, and does not require knowing who a person is to perform advanced transit optimization.
-
-A fully production-ready version of UrbanOS is in the making.
+With UrbanOS, cities and operators can move from reactive systems toward predictive systems, using an architecture that is lightweight, resilient, and entirely under their control.
 
 ---
 
-## 2. Philosophy of Sovereign, Self-Healing AI
+## Why UrbanOS
 
-_(Full philosophy section as previously authored is inserted here.)_
+Modern urban mobility platforms are fragmented and heavily dependent on siloed data. Most operate reactively, meaning they wait for events to happen before responding. This limits efficiency and creates poor user experiences.
 
----
+UrbanOS addresses these problems by:
 
-## 3. System Architecture (UrbanOS-PoC)
-
-UrbanOS-PoC is structured as an event-driven, privacy-aware AI system composed of microservices. Each component is containerized and runs asynchronously. Modules interact only through a shared PostgreSQL database.
-
-### Core Modules
-
-- **MQTT Broker** – Encrypted real-time data ingest
-- **Subscriber** – Only module allowed to store client data
-- **Geodata Processor** – Migrates 26h window of session data to trajectories
-- **Routing Stack** – A*, MAPF, LBRP compute real-time paths based on learned behavior
-- **Prediction & ML** – Future POIs, Patterns, and Schedules
-- **API Layer** – Read-only views of analysis for planners and clients
+* Converting geospatial metadata into predictive insights.
+* Running inside the deployer’s environment, keeping data under local ownership.
+* Using a modular architecture that is easy to integrate with existing platforms.
+* Supporting GDPR compliance by design, with no identity data leaving the deployer’s control.
 
 ---
 
-## 4. Data Compliance Responsibility
+## Architecture Overview
 
-UrbanOS-PoC is not certified for GDPR, HIPAA, or any regulatory compliance by default. The deployer is solely responsible for:
+UrbanOS is built on a modular microservices architecture, fully containerized with Docker and orchestrated through a PostgreSQL and PostGIS database. Each module runs independently, reading and writing only to the database, ensuring resilience and isolation.
 
-- Authenticating and authorizing all clients
-- Managing retention policies and access
-- Ensuring lawful data use
+**Core data flow:**
 
-UrbanOS-PoC enforces privacy boundaries **structurally**: no input APIs, no IDs, no feedback loops. But real-world compliance depends on the environment in which it is deployed.
-
----
-
-## 5. Module Overview
-
-| Module         | Function |
-|----------------|----------|
-| `subscriber`   | Accepts MQTT data |
-| `geodata_processor` | Migrates to `trajectories` |
-| `patterns`     | Learns spatial behavior |
-| `hotspots`     | Detects dense areas |
-| `pois`         | Detects and ranks POIs |
-| `future_pois`  | Predicts next POIs |
-| `models`       | LSTM behavioral models |
-| `astar`, `mapf`, `lbrp` | Pathfinding |
-| `routing`      | Chooses routes |
-| `routing_planner` | Generates weekly schedule |
-| `producer`     | Sends results |
-| `uos_api`      | Exposes endpoints |
-| `retention`    | Enforces TTL for storage |
-| `static_gtfs`, `rtd` | SL and GTFS feed integration |
-
-_The `geo_fencing` module is not included in UrbanOS-PoC._
+1. **MQTT ingestion** — A lightweight client inside the deployer’s app publishes JSON payloads containing latitude, longitude, speed, activity, elevation, and timestamps.
+2. **Subscriber module** — Consumes data from private MQTT topics and stores it in the `geodata` table, scoped by `client_id` and `session_id`.
+3. **Geodata processor** — Migrates raw data into structured trajectories once sessions complete, supporting late arriving data through MQTT persistence.
+4. **Predictive modules** — POIs, hotspots, and movement patterns are extracted from trajectories and stored as intelligence tables.
+5. **Routing modules** — A\*, MAPF, and timeing filtration generate candidate routes, which are filtered against public transport schedules and real time conditions.
+6. **Producer module** — Exposes results through API endpoints for direct use in dashboards or fleet management systems.
 
 ---
 
-## 6. Deployment & Simulation
+## Modules Explained
 
-Run locally with Docker Compose:
-
-```bash
-git clone https://github.com/pablo-chacon/urbanos-poc.git
-cd urbanos-poc
-cp .env.example .env
-docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d --build
-```
-
-Verify system health:
-
-```bash
-docker compose ps
-docker compose exec postgres pg_isready -U "$POSTGRES_USER" -d "$POSTGRES_DB"
-./health.sh uos_full/uos_full --stop-on-fail
-```
-
-Example API calls:
-
-```bash
-curl -s http://localhost:8181/api/trajectories | jq
-curl -s http://localhost:8181/api/predicted_pois_sequence | jq
-curl -s http://localhost:8181/api/view_astar_eta | jq
-```
+* **Subscriber** — Validates and stores geodata from client MQTT topics.
+* **Geodata processor** — Migrates raw data into structured trajectories for long term analysis.
+* **Patterns** — Identifies behavioral clusters and movement patterns per client.
+* **POIs** — Detects and ranks points of interest, storing dwell times and visit counts.
+* **Future POIs** — Predicts next likely destinations based on user patterns.
+* **Hotspots** — Finds areas of high demand or concentration, useful for dispatch and resource allocation.
+* **Models** — Machine learning layer, primarily LSTM, for predictive trajectory analysis.
+* **Routing (A*, MAPF, Timeing filtration)*\* — Generates personalized route options, balancing speed, crowding, and efficiency.
+* **Producer** — Publishes results to an MQTT results topic or exposes APIs for dashboards.
+* **Retention** — Cleans up old data, keeping storage efficient while supporting policy based retention windows.
 
 ---
 
-## 7. Ethics and Safety
+## Use Cases
 
-UrbanOS-PoC is a PoC and **not certified for production use in safety-critical applications**.
+UrbanOS is not limited to one sector. It can be deployed in any environment where movement data is available and predictive intelligence creates value.
 
-Deployer is responsible for all legal, ethical, and operational concerns.
-
-Use of UrbanOS-PoC for **surveillance, re-identification, predictive policing, or discrimination** is strictly prohibited.
+* **Taxi and ride hailing** — Predict hotspots, pre-position fleets, reduce idle time, compete with Uber and Bolt.
+* **Public transport** — Align demand with departures, reduce wait times, improve transfer reliability.
+* **Logistics and delivery** — Anticipate demand zones, optimize fleet dispatch, lower congestion costs.
+* **Insurance** — Use anonymized trajectories to build risk models and reward safe driving patterns.
+* **Smart cities** — Feed dashboards with predictive hotspots and POIs for urban planning.
+* **Emergency response** — Predict population movement during events, enabling faster and more efficient deployment.
 
 ---
 
-## 8. Conclusion
+## Compliance and Trust
 
-UrbanOS-PoC shows that real-time, intelligent routing is possible without centralized AI clouds, mass data extraction, or identity-based tracking. The full production version of UrbanOS will push this vision further — into sovereign infrastructure that cities can trust.
+UrbanOS is GDPR safe by design.
 
-This is not a framework for control. It is a protocol for liberation.
+* **Controller remains the controller.** Data never leaves the deployer’s environment.
+* **Authentication and authorization** remain exactly as they exist today, using the deployer’s certificates.
+* **Only metadata is processed.** No personal identifiers are required, only client and session tokens.
+* **Short and medium retention.** Raw geodata is held temporarily, trajectories and intelligence data are retained for configurable windows.
+* **APIs only.** Humans never interact with raw data, dashboards consume results through read-only endpoints.
+
+This alignment means UrbanOS can be introduced without triggering new data processing agreements or DPIAs, since the controller and processor remain the same.
+
+---
+
+## Deployment
+
+UrbanOS runs on commodity hardware and requires no GPUs. Deployment is simple:
+
+1. Install modules using Docker Compose or Kubernetes.
+2. Configure the MQTT broker and client inside the deployer’s app.
+3. Publish private per-client topics using `client_id` and `session_id`.
+4. Tune retention policies and module schedules.
+5. Connect dashboards or fleet systems to API endpoints for predictive insights.
+
+The modular structure allows each service to run independently, supporting resilience and self-healing defaults.
+
+---
+
+## FAQ
+
+**Does UrbanOS need our user accounts or tokens**
+No. It only needs `client_id` and `session_id` that you already generate.
+
+**Do we need new data processing agreements**
+No. UrbanOS runs inside your environment. You remain the controller and processor.
+
+**Can we control retention and frequency**
+Yes. Both are tunable to your policy.
+
+**Will we have to replace our existing systems**
+No. UrbanOS is a symbiotic layer that feeds your existing dashboards and platforms with predictive signals.
+
+---
+
+## Conclusion
+
+UrbanOS demonstrates that a sovereign and GDPR safe intelligence layer for cities is not only possible but already deployable today. It runs on commodity hardware, uses well known technologies such as Docker, PostgreSQL, and MQTT, and is modular so that deployers can configure it for their environment without replacing existing systems.
+
+The result is a kernel for cities, free and open source, that enhances current platforms rather than competing with them. UrbanOS allows operators to anticipate demand instead of reacting to it, to improve efficiency without compromising privacy, and to provide a better service while keeping data ownership intact.
+
+The kernel is built, and it is ready. The question is who will deploy it first.
+
+---
