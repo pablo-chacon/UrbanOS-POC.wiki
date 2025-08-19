@@ -33,27 +33,27 @@ UrbanOS is built on a modular microservices architecture, fully containerized wi
 
 **Core data flow:**
 
-1. **MQTT ingestion** — A lightweight client inside the deployer’s app publishes JSON payloads containing latitude, longitude, speed, activity, elevation, and timestamps.
-2. **Subscriber module** — Consumes data from private MQTT topics and stores it in the `geodata` table, scoped by `client_id` and `session_id`.
-3. **Geodata processor** — Migrates raw data into structured trajectories once sessions complete, supporting late arriving data through MQTT persistence.
-4. **Predictive modules** — POIs, hotspots, and movement patterns are extracted from trajectories and stored as intelligence tables.
-5. **Routing modules** — A\*, MAPF, and timeing filtration generate candidate routes, which are filtered against public transport schedules and real time conditions.
-6. **Producer module** — Exposes results through API endpoints for direct use in dashboards or fleet management systems.
+1. **MQTT ingestion**:A lightweight client inside the deployer’s app publishes JSON payloads containing latitude, longitude, speed, activity, elevation, and timestamps.
+2. **Subscriber module**:Consumes data from private MQTT topics and stores it in the `geodata` table, scoped by `client_id` and `session_id`.
+3. **Geodata processor**:Migrates raw data into structured trajectories once sessions complete, supporting late arriving data through MQTT persistence.
+4. **Predictive modules**: POIs, hotspots, and movement patterns are extracted from trajectories and stored as intelligence tables.
+5. **Routing modules**: A\*, MAPF, and timeing filtration generate candidate routes, which are filtered against public transport schedules and real time conditions.
+6. **Producer module**: Exposes results through API endpoints for direct use in dashboards or fleet management systems.
 
 ---
 
 ## Modules Explained
 
-* **Subscriber** — Validates and stores geodata from client MQTT topics.
-* **Geodata processor** — Migrates raw data into structured trajectories for long term analysis.
-* **Patterns** — Identifies behavioral clusters and movement patterns per client.
-* **POIs** — Detects and ranks points of interest, storing dwell times and visit counts.
-* **Future POIs** — Predicts next likely destinations based on user patterns.
-* **Hotspots** — Finds areas of high demand or concentration, useful for dispatch and resource allocation.
-* **Models** — Machine learning layer, primarily LSTM, for predictive trajectory analysis.
-* **Routing (A*, MAPF, Timeing filtration)*\* — Generates personalized route options, balancing speed, crowding, and efficiency.
-* **uos_api** — API endpoints that output the results client MQTT data and GTFS, GTFS-RT data.
-* **Retention** — Cleans up old data, keeping storage efficient while supporting policy based retention windows.
+* **Subscriber**: Validates and stores geodata from client MQTT topics.
+* **Geodata processor**: Migrates raw data into structured trajectories for long term analysis.
+* **Patterns**: Identifies behavioral clusters and movement patterns per client.
+* **POIs**: Detects and ranks points of interest, storing dwell times and visit counts.
+* **Future POIs**: Predicts next likely destinations based on user patterns.
+* **Hotspots**: Finds areas of high demand or concentration, useful for dispatch and resource allocation.
+* **Models**: Machine learning layer, primarily LSTM, for predictive trajectory analysis.
+* **Routing (A*, MAPF, Timeing filtration)*\*: Generates personalized route options, balancing speed, crowding, and efficiency.
+* **uos_api**: API endpoints that output the results client MQTT data and GTFS, GTFS-RT data.
+* **Retention**: Cleans up old data, keeping storage efficient while supporting policy based retention windows.
 
 ---
 
@@ -61,12 +61,12 @@ UrbanOS is built on a modular microservices architecture, fully containerized wi
 
 UrbanOS is not limited to one sector. It can be deployed in any environment where movement data is available and predictive intelligence creates value.
 
-* **Taxi and ride hailing** — Predict hotspots, pre-position fleets, reduce idle time, compete with Uber and Bolt.
-* **Public transport** — Align demand with departures, reduce wait times, improve transfer reliability.
-* **Logistics and delivery** — Anticipate demand zones, optimize fleet dispatch, lower congestion costs.
-* **Insurance** — Use anonymized trajectories to build risk models and reward safe driving patterns.
-* **Smart cities** — Feed dashboards with predictive hotspots and POIs for urban planning.
-* **Emergency response** — Predict population movement during events, enabling faster and more efficient deployment.
+* **Taxi and ride hailing**: Predict hotspots, pre-position fleets, reduce idle time, compete with Uber and Bolt.
+* **Public transport**: Align demand with departures, reduce wait times, improve transfer reliability.
+* **Logistics and delivery**: Anticipate demand zones, optimize fleet dispatch, lower congestion costs.
+* **Insurance**: Use anonymized trajectories to build risk models and reward safe driving patterns.
+* **Smart cities**: Feed dashboards with predictive hotspots and POIs for urban planning.
+* **Emergency response**: Predict population movement during events, enabling faster and more efficient deployment.
 
 ---
 
@@ -74,11 +74,11 @@ UrbanOS is not limited to one sector. It can be deployed in any environment wher
 
 UrbanOS is GDPR safe by design.
 
-* **Controller remains the controller.** Data never leaves the deployer’s environment.
-* **Authentication and authorization** remain exactly as they exist today, using the deployer’s certificates.
-* **Only metadata is processed.** No personal identifiers are required, only client and session tokens.
-* **Short and medium retention.** Raw geodata is held temporarily, trajectories and intelligence data are retained for configurable windows.
-* **APIs only.** Humans never interact with raw data, dashboards consume results through read-only endpoints.
+* **Controller remains the controller.**: Data never leaves the deployer’s environment.
+* **Authentication and authorization**: remain exactly as they exist today, using the deployer’s certificates.
+* **Only metadata is processed.**: No personal identifiers are required, only client and session tokens.
+* **Short and medium retention.**: Raw geodata is held temporarily, trajectories and intelligence data are retained for configurable windows.
+* **APIs only.**: Humans never interact with raw data, dashboards consume results through read-only endpoints.
 
 This alignment means UrbanOS can be introduced without triggering new data processing agreements or DPIAs, since the controller and processor remain the same.
 
