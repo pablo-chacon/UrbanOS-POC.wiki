@@ -70,6 +70,16 @@ UrbanOS is not limited to one sector. It can be deployed in any environment wher
 
 ---
 
+### Personalized Route Planning
+
+UrbanOS provides the foundation for route planning applications that go beyond generic shortest-path algorithms. Instead of outputting routes that may look optimal on paper but fail in real life, UrbanOS dynamically combines infrastructural constraints with individual geo-spatial behavioral patterns.
+
+This means the system generates routes that reflect what is possible for each client in their everyday life, aligning personal mobility habits with real-time transit conditions. The result is more realistic and effective guidance, adapting seamlessly as conditions change.
+
+Through this mechanism, UrbanOS enables one-click route planning where the choices offered are not only technically feasible but also personally relevant, allowing individuals to make the most of what is systematically available to them.
+
+---
+
 ## Compliance and Trust
 
 UrbanOS is GDPR safe by design.
