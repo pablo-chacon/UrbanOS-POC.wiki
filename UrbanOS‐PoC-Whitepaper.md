@@ -52,7 +52,7 @@ UrbanOS is built on a modular microservices architecture, fully containerized wi
 * **Hotspots** — Finds areas of high demand or concentration, useful for dispatch and resource allocation.
 * **Models** — Machine learning layer, primarily LSTM, for predictive trajectory analysis.
 * **Routing (A*, MAPF, Timeing filtration)*\* — Generates personalized route options, balancing speed, crowding, and efficiency.
-* **Producer** — Publishes results to an MQTT results topic or exposes APIs for dashboards.
+* **uos_api** — API endpoints that output the results client MQTT data and GTFS, GTFS-RT data.
 * **Retention** — Cleans up old data, keeping storage efficient while supporting policy based retention windows.
 
 ---
