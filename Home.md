@@ -126,6 +126,8 @@ From `docker-compose.yml`, the stack runs:
 * **Housekeeping**: `retention`
 * **API**: `uos-api`
 
+UrbanOS exposes intelligence through read-only JSON endpoints that map 1:1 to database views. Filtering, aggregation, and business policy are intentionally left to the deployer, who knows their needs best. This mirrors a kernel philosophy, where distributions decide their flavor on top of a stable core.
+
 The `producer` service exists but is not required when using the REST API.
 
 ---
@@ -134,7 +136,10 @@ The `producer` service exists but is not required when using the REST API.
 
 * Populate weekly schedule and GTFS-RT candidate views.
 * Integrate geo\_fencing.
-* Expand API endpoints for planners and BI dashboards.
 
 ---
+
+## Contact:
+Contact: pablo-chacon-ai@proton.me
+
 
