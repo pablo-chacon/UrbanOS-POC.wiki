@@ -135,7 +135,6 @@ The `producer` service exists but is not required when using the REST API.
 ## 📈 Next Steps
 
 * Populate weekly schedule and GTFS-RT candidate views.
-* Integrate geo\_fencing.
 
 ---
 
