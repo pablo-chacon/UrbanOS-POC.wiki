@@ -134,8 +134,8 @@ The `producer` service exists but is not required when using the REST API.
 
 ## 📈 Next Steps
 
-* Populate weekly schedule and GTFS-RT candidate views.
-
+* GTFS-RT candidate view.
+* Geo-Fence is/was legacy might update it to Area Of Interest (AOIS) in the future. 
 ---
 
 ## Contact:
