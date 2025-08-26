@@ -92,6 +92,8 @@ All endpoints are read-only and map directly to database tables or views.
 
 Together these endpoints represent the full intelligence surface of UrbanOS-PoC, covering ingestion, prediction, routing, and performance KPIs.
 
+[[Datwarehouse Feed Example](https://github.com/pablo-chacon/UrbanOS-POC/wiki/Datawarehouse-feed-example)]
+
 ---
 
 ## 🛠️ Technical Limitations in Current PoC
