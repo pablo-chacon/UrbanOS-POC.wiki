@@ -2,6 +2,14 @@
 
 # UrbanOS-PoC Whitepaper
 
+---
+
+
+*“Transit isn’t just supply. It’s supply + human behavior. UrbanOS is the first system that optimizes the human side in real-time, without stress or coercion.”*  
+— *Emil Karlsson, Creator of UrbanOS and Sovereign, Self-Healing AI*
+
+---
+
 ## Introduction
 
 UrbanOS is the first city kernel, an open source and production ready intelligence layer that transforms raw movement data into predictive insights. It is architected to be symbiotic, meaning it does not replace existing systems but works alongside them to add value.
