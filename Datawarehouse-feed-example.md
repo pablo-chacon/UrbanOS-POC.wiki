@@ -3,17 +3,11 @@
 
 # UrbanOS as a Data Warehouse Feed
 
----
-
 This page shows how UrbanOS outputs can be connected to a data warehouse. It provides an example mapping of tables and views into facts and dimensions, along with a diagram to illustrate how results flow into dashboards and BI tools. The goal is to make it easy for deployers to integrate UrbanOS into their existing analytics workflows.
-
----
 
 UrbanOS is designed as a self-healing operational layer that continuously appends clean, verified data into PostgreSQL. Each module produces standardized tables and curated SQL views. Together these outputs form a semantic layer that is already structured for use in dashboards, BI tools, or downstream data warehouses.
 
 This means that deployers can immediately connect their existing analysis solutions to UrbanOS and combine internal KPIs with UrbanOS results without additional processing.
-
----
 
 ## Why it fits a warehouse
 
@@ -24,19 +18,15 @@ UrbanOS outputs are perfect as a warehouse feed because:
 * The schema is **normalized but queryable through materialized views**, which makes it lightweight for operations but rich for analytics.
 * **Privacy is enforced at the design level**, since client IDs are pseudonymous and the system avoids identity-level tracking.
 
----
-
 ## Core Dimensions
 
 In a warehouse setup, the following can be treated as dimensions:
 
 * `dim_time` for calendar dates and time-of-day.
 * `dim_client` as a pseudonymized representation of `client_id`.
-* `dim_stop` from `gtfs_stops` with attributes like name, parent\_station, platform\_code, wheelchair accessibility.
+* `dim_stop` from `gtfs_stops` with attributes like name, parent_station, platform_code, wheelchair accessibility.
 * `dim_route` from `gtfs_routes` with attributes like mode, short name, long name.
 * `dim_poi` from `pois` and `predicted_pois_sequence` with attributes like rank, type, and geom.
-
----
 
 ## Core Facts
 
@@ -49,8 +39,6 @@ The following tables and views are ideal as fact tables:
 * `fact_poi_visits` from `pois` and `predicted_pois_sequence`.
 * `fact_hotspots` from `view_hotspots_heatmap` for density and radius analysis.
 * `fact_weekly_schedule` from `view_client_weekly_schedule_enriched` combining predicted POIs with nearest stops.
-
----
 
 ## Example dbt Mapping
 
@@ -73,21 +61,10 @@ from gtfs_stops;
 -- models/fact_boarding_window_hits.sql
 {{ config(materialized='table') }}
 select * from view_boarding_window_hit_rate;
-```
+````
 
----
+## Architecture Diagram
 
-## Integration
-
-Once materialized in a warehouse, UrbanOS results can be consumed by:
-
-* BI dashboards such as Superset, Metabase, Tableau, or PowerBI.
-* Analytics pipelines for forecasting and capacity planning.
-* Custom applications that rely on client mobility insights.
-
-The deployer can choose what is valuable for their business and simply query the warehouse views to integrate UrbanOS intelligence into their own dashboards.
-
----
 ```mermaid
 flowchart TD
     subgraph UrbanOS[UrbanOS Modules]
@@ -124,5 +101,28 @@ flowchart TD
     K & L --> N
     K & L --> O
     K & L --> P
+```
+
+## Data Lifecycle Overview
+
+The following diagram illustrates how data flows through UrbanOS from ingestion to dashboards.
+
+```mermaid
+sequenceDiagram
+    participant Device as Client Device (MQTT)
+    participant Broker as MQTT Broker
+    participant DB as PostgreSQL + PostGIS
+    participant UOS as UrbanOS Modules
+    participant WH as Data Warehouse
+    participant BI as Dashboards / BI Tools
+
+    Device->>Broker: Publish geodata (lat, lon, speed, activity, timestamp)
+    Broker->>DB: Store session and geodata
+    DB->>UOS: Modules process data (trajectories, POIs, hotspots, routing)
+    UOS->>DB: Write results as tables and views
+    DB->>WH: ELT job, dbt or streaming, loads facts and dimensions
+    WH->>BI: Dashboards query results for insights
+```
+
 
 
