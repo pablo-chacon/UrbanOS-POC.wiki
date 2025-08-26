@@ -9,7 +9,7 @@
 
 ## 1. UrbanOS-PoC
 
-**URL:** [[github.com/pablo-chacon/UrbanOS-POC](https://github.com/pablo-chacon/UrbanOS-POC)](https://github.com/pablo-chacon/UrbanOS-POC)
+**URL:** [[github.com/pablo-chacon/UrbanOS-POC](https://github.com/pablo-chacon/UrbanOS-POC)]
 
 * **Clones**: 84 total, 68 unique cloners.
 * **Visitors**: 413 views, 36 unique visitors.
@@ -17,7 +17,7 @@
 * **Highlights**:
 
   * Most active repo in the ecosystem.
-  * Received a star and was forked within 24 hours of release. The fork became [[UrbanOS-POC-NYC](https://github.com/jjiburg/UrbanOS-POC-NYC)](https://github.com/jjiburg/UrbanOS-POC-NYC).
+  * Received a star and was forked within 24 hours of release. The fork became [[UrbanOS-POC-NYC](https://github.com/jjiburg/UrbanOS-POC-NYC)].
   * Traffic peaks on August 16 and August 23 correlate with external visibility on Hacker News and LinkedIn.
   * Serves as the flagship repository that drives attention across the entire ecosystem.
 
@@ -25,7 +25,7 @@
 
 ## 2. Sovereign Self-Healing AI
 
-**URL:** [[github.com/pablo-chacon/Sovereign-Self-Healing-AI](https://github.com/pablo-chacon/Sovereign-Self-Healing-AI)](https://github.com/pablo-chacon/Sovereign-Self-Healing-AI)
+**URL:** [[github.com/pablo-chacon/Sovereign-Self-Healing-AI](https://github.com/pablo-chacon/Sovereign-Self-Healing-AI)]
 
 * **Clones**: 73 total, 39 unique cloners.
 * **Visitors**: 246 views, 22 unique visitors.
@@ -40,7 +40,7 @@
 
 ## 3. MQTT-simulations
 
-**URL:** [[github.com/pablo-chacon/mqtt-simulations](https://github.com/pablo-chacon/mqtt-simulations)](https://github.com/pablo-chacon/mqtt-simulations)
+**URL:** [[github.com/pablo-chacon/mqtt-simulations](https://github.com/pablo-chacon/mqtt-simulations)]
 
 * **Clones**: 41 total, 31 unique cloners.
 * **Visitors**: 50 views, 1 unique visitor.
@@ -55,7 +55,7 @@
 
 ## 4. MQTT-client-templates
 
-**URL:** [[github.com/pablo-chacon/mqtt-client-templates](https://github.com/pablo-chacon/mqtt-client-templates)](https://github.com/pablo-chacon/mqtt-client-templates)
+**URL:** [[github.com/pablo-chacon/mqtt-client-templates](https://github.com/pablo-chacon/mqtt-client-templates)]
 
 * **Clones**: 37 total, 32 unique cloners.
 * **Visitors**: 63 views, 1 unique visitor.
