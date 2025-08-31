@@ -23,7 +23,7 @@ Deployers can optionally stream **anonymized aggregates** into an external **Inf
 * **Privacy first**: InfluxDB never receives `client_id` or `session_id`.
 * **Trigger point**: Data is sent only when a new trajectory is available (`view_latest_client_trajectories`).
 * **Unsupervised**: Only aggregate values (counts, errors, hit rates, etc.) are written.
-* **Retention**: UOS clusters keep raw data 28 days, analysis result data \~2–3 months (deployer decides). InfluxDB stores **only anonymized aggregates**.
+* **Retention**: UOS clusters by default keep raw data 28 days, analysis result data \~2–3 months (deployer decides). InfluxDB stores **only anonymized aggregates**.
 
 ---
 
