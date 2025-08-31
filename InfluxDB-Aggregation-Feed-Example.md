@@ -31,7 +31,7 @@ Deployers can optionally stream **anonymized aggregates** into an external **Inf
 
 This setup requires an exporter module that listens for new trajectories and streams anonymized KPIs to Influx.
 We provide this as a standalone open-source component:
-👉 [**[UOS-New-Trajectories-Listener](https://github.com/pablo-chacon/UOS-New-Trajectories-Listener)**](https://github.com/pablo-chacon/UOS-New-Trajectories-Listener)
+👉 [**[UOS-New-Trajectories-Listener](https://github.com/pablo-chacon/UOS-New-Trajectories-Listener)**]
 
 ```mermaid
 flowchart TD
@@ -61,7 +61,7 @@ flowchart TD
 
 1. **Start InfluxDB (central)** → provision a bucket/org/token.
 2. **Configure `.env`** in the listener with Influx URL + token.
-3. **Deploy [[UOS-New-Trajectories-Listener](https://github.com/pablo-chacon/UOS-New-Trajectories-Listener)](https://github.com/pablo-chacon/UOS-New-Trajectories-Listener)** in your cluster.
+3. **Deploy [[UOS-New-Trajectories-Listener](https://github.com/pablo-chacon/UOS-New-Trajectories-Listener)]** in your cluster.
 4. **Enable DB Trigger** for `trajectories` inserts.
 5. **Start the service** and check logs for exports.
 6. **Verify in Influx** that `uos_kpi` measurements appear (boarding hit %, ETA errors, active clients, routes today).
@@ -163,8 +163,8 @@ flowchart LR
 
 ## 🔗 See also
 
-* [**[Data Warehouse Feed Example](https://github.com/pablo-chacon/UrbanOS-POC/wiki/Datawarehouse-feed-example)**](https://github.com/pablo-chacon/UrbanOS-POC/wiki/Datawarehouse-feed-example)
-* [**[UOS-New-Trajectories-Listener](https://github.com/pablo-chacon/UOS-New-Trajectories-Listener)**](https://github.com/pablo-chacon/UOS-New-Trajectories-Listener)
+* [**[Data Warehouse Feed Example](https://github.com/pablo-chacon/UrbanOS-POC/wiki/Datawarehouse-feed-example)**]
+* [**[UOS-New-Trajectories-Listener](https://github.com/pablo-chacon/UOS-New-Trajectories-Listener)**]
 
 ---
 
