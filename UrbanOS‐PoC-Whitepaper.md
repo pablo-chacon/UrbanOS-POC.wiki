@@ -78,6 +78,16 @@ UrbanOS is not limited to one sector. It can be deployed in any environment wher
 
 ---
 
+### Personalized Route Planning
+
+UrbanOS provides the foundation for route planning applications that go beyond generic shortest-path algorithms. Instead of outputting routes that may look optimal on paper but fail in real life, UrbanOS dynamically combines infrastructural constraints with individual geo-spatial behavioral patterns.
+
+This means the system generates routes that reflect what is possible for each client in their everyday life, aligning personal mobility habits with real-time transit conditions. The result is more realistic and effective guidance, adapting seamlessly as conditions change.
+
+Through this mechanism, UrbanOS enables one-click route planning where the choices offered are not only technically feasible but also personally relevant, allowing individuals to make the most of what is systematically available to them.
+
+---
+
 ## Load Test Results
 
 A Locust test was executed with ~150 concurrent clients hitting the routing API.  
@@ -94,17 +104,6 @@ All requests completed successfully with **0.00% failures** across **73,518 requ
 **Interpretation:**  
 Median latencies are **4–9 ms**, 95th percentile ≤ **21 ms**, and even the worst observed values are ~120 ms.  
 Given the 40–90 second boarding window in public transit, this is **tight enough to qualify as true real-time routing**.
-
-
----
-
-### Personalized Route Planning
-
-UrbanOS provides the foundation for route planning applications that go beyond generic shortest-path algorithms. Instead of outputting routes that may look optimal on paper but fail in real life, UrbanOS dynamically combines infrastructural constraints with individual geo-spatial behavioral patterns.
-
-This means the system generates routes that reflect what is possible for each client in their everyday life, aligning personal mobility habits with real-time transit conditions. The result is more realistic and effective guidance, adapting seamlessly as conditions change.
-
-Through this mechanism, UrbanOS enables one-click route planning where the choices offered are not only technically feasible but also personally relevant, allowing individuals to make the most of what is systematically available to them.
 
 ---
 
