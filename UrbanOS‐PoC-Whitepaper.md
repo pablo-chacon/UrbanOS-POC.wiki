@@ -16,7 +16,7 @@ UrbanOS is the first city kernel, an open source and production ready intelligen
 
 Cities and mobility providers face the same challenge everywhere, data exists in large volumes but it is fragmented, reactive, and often underused. Operators struggle with demand peaks, passengers experience unnecessary waiting times, and global ride-hailing platforms gain advantage through faster data-driven reactions. But even these platforms remain reactive rather than predictive.
 
-UrbanOS solves this by providing a sovereign and GDPR safe kernel that runs entirely inside the deployer’s environment. Authentication and certificates stay exactly as they are today, and no new data agreements are required. The system ingests only pseudonymous metadata, processes it through modular microservices, and produces intelligence such as hotspots, points of interest, daily and weekly movement forecasts, and routing candidates.
+UrbanOS solves this by providing a sovereign and GDPR safe protocol that runs entirely inside the deployer’s environment. Authentication and certificates stay exactly as they are today, and no new data agreements are required. The system ingests only pseudonymous metadata, processes it through modular microservices, and produces intelligence such as hotspots, points of interest, daily and weekly movement forecasts, and routing candidates.
 
 With UrbanOS, cities and operators can move from reactive systems toward predictive systems, using an architecture that is lightweight, resilient, and entirely under their control.
 
@@ -38,6 +38,7 @@ UrbanOS addresses these problems by:
 ## Architecture Overview
 
 UrbanOS is built on a modular microservices architecture, fully containerized with Docker and orchestrated through a PostgreSQL and PostGIS database. Each module runs independently, reading and writing only to the database, ensuring resilience and isolation.
+UrbanOS operates at OSI Transport layer.
 
 **Core data flow:**
 
