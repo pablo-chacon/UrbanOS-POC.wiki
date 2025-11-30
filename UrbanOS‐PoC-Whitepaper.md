@@ -22,6 +22,14 @@ With UrbanOS, cities and operators can move from reactive systems toward predict
 
 ---
 
+## UrbanOS as an ITS Layer
+
+UrbanOS aligns with established Intelligent Transportation System (ITS) domains, particularly MMTIS (Multimodal Travel Information Services) and TMS (Traffic Management Systems). The system ingests real-time geospatial data, GTFS/GTFS-RT feeds, and behavioral patterns to generate predictive routing and mobility intelligence. Because UrbanOS is hardware-agnostic and vendor-neutral, it operates as a pure software ITS backbone rather than a vehicle-bound telematics product.
+
+---
+
+
+
 ## Why UrbanOS
 
 Modern urban mobility platforms are fragmented and heavily dependent on siloed data. Most operate reactively, meaning they wait for events to happen before responding. This limits efficiency and creates poor user experiences.
