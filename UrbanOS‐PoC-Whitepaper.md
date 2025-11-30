@@ -12,7 +12,7 @@
 
 ## Introduction
 
-UrbanOS is the first city kernel, an open source and production ready intelligence layer that transforms raw movement data into predictive insights. It is architected to be symbiotic, meaning it does not replace existing systems but works alongside them to add value.
+UrbanOS is a Autonomous **Intelligent Transport System/Multimodal Travel Information Services (ITS/MMTIS)**, open source and production ready intelligence layer that transforms raw movement data into predictive insights. The architecture is **symbiotic** by design, meaning it does not replace existing systems but **works alongside** them to **increase data insight value**.
 
 Cities and mobility providers face the same challenge everywhere, data exists in large volumes but it is fragmented, reactive, and often underused. Operators struggle with demand peaks, passengers experience unnecessary waiting times, and global ride-hailing platforms gain advantage through faster data-driven reactions. But even these platforms remain reactive rather than predictive.
 
