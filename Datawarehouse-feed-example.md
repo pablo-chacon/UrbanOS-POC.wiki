@@ -140,7 +140,7 @@ sequenceDiagram
 
 ---
 
-## 🔗 See also
+## See also
 
 * [**[InfluxDB Aggregation Feed Example](https://github.com/pablo-chacon/UrbanOS-POC/wiki/InfluxDB-Aggregation-Feed-Example)**]
 * [**[UOS-New-Trajectories-Listener](https://github.com/pablo-chacon/UOS-New-Trajectories-Listener)**]
