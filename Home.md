@@ -9,7 +9,7 @@ UrbanOS-PoC is a proof-of-concept implementation of the **Sovereign, Self-Healin
 
 The system requires **no proprietary platforms, no cloud lock-ins, and no vendor-specific appliances**. It runs entirely on Docker + PostgreSQL/PostGIS and can be deployed on a laptop, NUC, Raspberry Pi cluster, cloud, or any generic server.
 
-All modules operate as **autonomous microservices** (see stack in `docker-compose.yml`  and repo structure ). The system writes all intelligence into transparent database tables and read-only API views, making UrbanOS-PoC a **fully inspectable and explainable mobility kernel**.
+All modules operate as **autonomous microservices** (see stack in `docker-compose.yml` and repo structure). The system writes all intelligence into transparent database tables and read-only API views, making UrbanOS-PoC a **fully inspectable and explainable mobility kernel**.
 
 ---
 
@@ -35,7 +35,7 @@ UrbanOS-PoC satisfies all major ITS characteristics:
 
 | ITS Criterion                    | Alignment                                                |
 | -------------------------------- | -------------------------------------------------------- |
-| Real-time data ingestion         | MQTT → `geodata` with persistent sessions                |
+| Real-time data ingestion         | MQTT -> `geodata` with persistent sessions                |
 | Multimodal transport integration | GTFS + GTFS-RT + autonomous routing engines              |
 | Predictive intelligence          | POIs, hotspots, weekly schedules, LSTM-based ETA signals |
 | Automated operations             | Every module runs independently and self-heals           |
