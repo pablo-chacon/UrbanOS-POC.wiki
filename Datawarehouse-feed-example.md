@@ -5,7 +5,7 @@
 
 This page shows how UrbanOS outputs can be connected to a data warehouse. It provides an example mapping of tables and views into facts and dimensions, along with a diagram to illustrate how results flow into dashboards and BI tools. The goal is to make it easy for deployers to integrate UrbanOS into their existing analytics workflows.
 
-UrbanOS outputs can be fed either into a warehouse as described on this page, or into a timeseries aggregator as described in the [[InfluxDB Aggregation Feed Example](https://github.com/pablo-chacon/UrbanOS-POC/wiki/InfluxDB-Aggregation-Feed-Example)]. These options are complementary, and deployers may choose to use one or both depending on their analytic needs.
+UrbanOS outputs can be fed either into a warehouse as described on this page, or into a timeseries aggregator as described in the [InfluxDB Aggregation Feed Example](https://github.com/pablo-chacon/UrbanOS-POC/wiki/InfluxDB-Aggregation-Feed-Example). These options are complementary, and deployers may choose to use one or both depending on their analytic needs.
 
 UrbanOS is designed as a self-healing operational layer that continuously appends clean, verified data into PostgreSQL. Each module produces standardized tables and curated SQL views. Together these outputs form a semantic layer that is already structured for use in dashboards, BI tools, or downstream data warehouses.
 
@@ -142,7 +142,7 @@ sequenceDiagram
 
 ## See also
 
-* [**[InfluxDB Aggregation Feed Example](https://github.com/pablo-chacon/UrbanOS-POC/wiki/InfluxDB-Aggregation-Feed-Example)**]
-* [**[UOS-New-Trajectories-Listener](https://github.com/pablo-chacon/UOS-New-Trajectories-Listener)**]
+* **[InfluxDB Aggregation Feed Example](https://github.com/pablo-chacon/UrbanOS-POC/wiki/InfluxDB-Aggregation-Feed-Example)**
+* **[UOS-New-Trajectories-Listener](https://github.com/pablo-chacon/UOS-New-Trajectories-Listener)**
 
 ---
